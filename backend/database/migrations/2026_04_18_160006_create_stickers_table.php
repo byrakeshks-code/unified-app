@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('stickers', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('sticker_pack_id')->constrained()->cascadeOnDelete();
+            $table->string('file_path');
+            $table->json('emojis')->nullable();
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->unsignedInteger('file_size')->default(0);
+            $table->timestamps();
+
+            $table->index(['sticker_pack_id', 'sort_order']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('stickers');
+    }
+};
